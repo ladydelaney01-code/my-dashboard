@@ -18,7 +18,7 @@ function App() {
   };
 
   return (
-    <div className="App">
+    <div className="App center">
       <h1>Founder Dashboard 🚀</h1>
       <p>Welcome to your project demo!</p>
 
@@ -26,14 +26,13 @@ function App() {
         <h2>Progress Tracker</h2>
         <progress value={progress} max="100"></progress>
         <p>{progress}% Complete</p>
-        <p>{progress === 100 ? "🎉 All tasks complete!" : "Keep going, you're doing great!"}</p>
       </div>
 
-      <div className="task-box">
+      <div style={{marginTop: '20px'}}>
         <h2>Tasks</h2>
         <ul>
           {tasks.map((task, index) => (
-            <li key={index} onClick={() => toggleTask(index)}>
+            <li key={index} onClick={() => toggleTask(index)} style={{cursor:"pointer"}}>
               {task.done ? "✔️" : "⬜"} {task.text}
             </li>
           ))}

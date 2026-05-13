@@ -1,53 +1,60 @@
 .App {
+  font-family: 'Inter', sans-serif;
+  padding: 20px;
+}
+
+/* Center align everything */
+.center {
   text-align: center;
-  font-family: Arial, sans-serif;
-  margin: 40px;
-  background-color: #f9f9f9;
-  min-height: 100vh;
 }
 
-h1 {
-  color: #2c3e50;
-  margin-bottom: 10px;
-}
-
-p {
-  color: #555;
-}
-
-progress {
-  width: 300px;
-  height: 20px;
-  margin-top: 10px;
-}
-
-button {
-  margin-top: 15px;
-  padding: 8px 16px;
-  background-color: #3498db;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 14px;
-}
-button:hover {
-  background-color: #2980b9;
-}
-
-ul {
-  list-style: none;
+/* Neon gradient background */
+body {
+  background: linear-gradient(135deg, #00ffcc, #ff00cc, #00ccff);
+  margin: 0;
   padding: 0;
-  margin-top: 15px;
 }
 
-li {
-  margin: 8px 0;
-  font-size: 18px;
-  cursor: pointer;
-}
-
-li:hover {
-  color: #27ae60;
+/* Headings bold + italic */
+h1, h2 {
   font-weight: bold;
+  font-style: italic;
+  color: #fff; /* white text for neon contrast */
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.4); /* glow effect */
+}
+
+/* Paragraph italic */
+p {
+  font-style: italic;
+  color: #f0f0f0;
+}
+
+/* Task list styling */
+li {
+  font-weight: bold;
+  font-style: italic;
+  color: #e0ffe0; /* light green text */
+  list-style: none;
+  margin: 5px 0;
+}
+
+/* Progress bar styling */
+progress {
+  width: 80%;
+  height: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Green fill for progress bar */
+progress::-webkit-progress-value {
+  background: green;
+  border-radius: 10px;
+}
+
+progress::-moz-progress-bar {
+  background: green;
+  border-radius: 10px;
 }
