@@ -1,0 +1,14 @@
+.progress-container {
+  width: 100%;
+  background-color: var(--primary); /* Black */
+  border-radius: 8px;
+  height: 12px;
+  box-shadow: inset 0 2px 4px rgba(192, 192, 192, 0.4);
+}
+
+.progress-fill {
+  height: 12px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--secondary), var(--accent));
+  transition: width 0.5s ease;
+}

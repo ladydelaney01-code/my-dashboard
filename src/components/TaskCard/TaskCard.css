@@ -1,0 +1,31 @@
+.task-card {
+  background: rgba(192, 192, 192, 0.1); /* Silver glass effect */
+  border: 1px solid var(--secondary);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 400px;
+  box-shadow: 0 4px 12px rgba(192, 192, 192, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(192, 192, 192, 0.5);
+}
+
+.task-card h3 {
+  color: var(--secondary);
+  margin-bottom: 10px;
+}
+
+.task-card p {
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.progress-text {
+  font-size: 14px;
+  color: var(--secondary);
+  margin-top: 8px;
+}

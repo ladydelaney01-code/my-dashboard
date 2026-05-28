@@ -1,42 +1,60 @@
-import React, { useState } from 'react';
-import './App.css';
+import React, { useState } from "react";
+import NavBar from "./components/NavBar/NavBar";
+import ThemeButton from "./components/ThemeButton/ThemeButton";
+import ProgressBar from "./components/ProgressBar/ProgressBar";
+import TaskCard from "./components/TaskCard/TaskCard";
+import Modal from "./components/Modal/Modal";
 
 function App() {
-  const [tasks, setTasks] = useState([
-    { text: "Setup React Project", done: true },
-    { text: "Run Development Server", done: true },
-    { text: "Build Dashboard UI", done: false }
-  ]);
-
-  const completed = tasks.filter(t => t.done).length;
-  const progress = Math.round((completed / tasks.length) * 100);
-
-  const toggleTask = (index) => {
-    const newTasks = [...tasks];
-    newTasks[index].done = !newTasks[index].done;
-    setTasks(newTasks);
-  };
+  const [showModal, setShowModal] = useState(false);
 
   return (
-    <div className="App center">
-      <h1>Founder Dashboard 🚀</h1>
-      <p>Welcome to your project demo!</p>
+    <div>
+      {/* NavBar */}
+      <NavBar />
 
-      <div style={{marginTop: '20px'}}>
-        <h2>Progress Tracker</h2>
-        <progress value={progress} max="100"></progress>
-        <p>{progress}% Complete</p>
-      </div>
+      <div className="card" style={{ maxWidth: "900px", margin: "50px auto", textAlign: "center" }}>
+        <h1>Founder Dashboard 🚀</h1>
+        <p>Welcome to your project demo!</p>
 
-      <div style={{marginTop: '20px'}}>
-        <h2>Tasks</h2>
-        <ul>
-          {tasks.map((task, index) => (
-            <li key={index} onClick={() => toggleTask(index)} style={{cursor:"pointer"}}>
-              {task.done ? "✔️" : "⬜"} {task.text}
-            </li>
-          ))}
-        </ul>
+        {/* Theme Toggle Button */}
+        <ThemeButton />
+
+        {/* Modal Trigger */}
+        <button className="btn" onClick={() => setShowModal(true)}>Open Modal</button>
+
+        {/* Modal Component */}
+        <Modal show={showModal} onClose={() => setShowModal(false)} title="Important Update">
+          <p>This is a reusable modal component. You can put any content here!</p>
+        </Modal>
+
+        {/* Overall Progress Section */}
+        <div id="progress" style={{ marginTop: "30px" }}>
+          <h2>Overall Progress</h2>
+          <ProgressBar percentage={85} />
+          <p style={{ marginTop: "10px" }}>85% Complete</p>
+        </div>
+
+        {/* TaskCard Section */}
+        <div id="tasks" style={{ marginTop: "40px" }}>
+          <TaskCard 
+            title="Frontend Development" 
+            description="Build scalable React components." 
+            progress={70} 
+          />
+
+          <TaskCard 
+            title="Business Development" 
+            description="Improve communication and sales strategy skills." 
+            progress={40} 
+          />
+
+          <TaskCard 
+            title="UI/UX Design" 
+            description="Modern layouts." 
+            progress={55} 
+          />
+        </div>
       </div>
     </div>
   );
